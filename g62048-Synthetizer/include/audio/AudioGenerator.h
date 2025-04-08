@@ -6,6 +6,7 @@
 class AudioGenerator {
 public:
     void init();
+    static constexpr int SAMPLE_RATE = 44100;
 
 private:
     static int audioCallback( const void *inputBuffer, void *outputBuffer,
@@ -15,7 +16,6 @@ private:
                               void *userData );
 
     double currentTimeInSeconds {0.0};
-
 };
 
 
