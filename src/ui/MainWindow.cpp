@@ -259,7 +259,7 @@ void MainWindow::draw() {
     ImGui::Text("Virtual Keyboard");
     ImGui::Separator();
 
-    // Show keyboard keys
+    // Display the keyboard keys
     ImGui::BeginGroup();
     for (int i = 0; i < 13; i++) {
         // Create a button for each note
@@ -268,34 +268,42 @@ void MainWindow::draw() {
 
         if (i > 0) ImGui::SameLine();
 
+        // Track if we changed the style for this key
         bool styleChanged = false;
 
-        // Style for pressed keys
+        // Style for pressed keys - from any source (physical or virtual)
         if (i == currentKey) {
             ImGui::PushStyleColor(ImGuiCol_Button, (ImVec4)ImColor::HSV(0.3f, 0.8f, 0.8f));
             styleChanged = true;
         }
 
-        if (ImGui::Button(noteLabel, ImVec2(30, 60))) {
-            // Click on a virtual keyboard key
-            if (i != currentKey) {
+        // Check if the key is being held down
+        bool held = ImGui::Button(noteLabel, ImVec2(30, 60));
+        bool hovered = ImGui::IsItemHovered();
+        bool active = ImGui::IsItemActive();
+
+        // If the button is being held (clicked and held)
+        if (active && hovered) {
+            // Trigger the note if it is not already playing
+            if (currentKey != i || keySource != KeySource::VIRTUAL) {
                 audioGenerator->noteOn(i);
                 currentKey = i;
                 keySource = KeySource::VIRTUAL;
-            } else {
-                if (keySource == KeySource::VIRTUAL) {
-                    audioGenerator->noteOff();
-                    currentKey = -1;
-                }
             }
         }
+        // If the button was just released and it was our virtual note
+        else if (!active && currentKey == i && keySource == KeySource::VIRTUAL) {
+            // Release the note
+            audioGenerator->noteOff();
+            currentKey = -1;
+        }
 
+        // Restore the style only if we changed it
         if (styleChanged) {
             ImGui::PopStyleColor();
         }
     }
     ImGui::EndGroup();
-
     ImGui::End();
 
     // Apply parameter changes
