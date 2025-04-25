@@ -4,6 +4,8 @@
 
 #ifndef FILTER_H
 #define FILTER_H
+#include "AudioBuffer.h"
+
 class Filter {
 public:
     Filter(int sampleRate = 44100);
@@ -13,7 +15,7 @@ public:
     void setResonance(float resonance);
 
     // Applies the filter to the audio buffer
-    void process(float* buffer, int numFrames, int stride);
+    void process(AudioBuffer& buffer);
 
 private:
     float cutoff = 5000.0f;  // Cutoff frequency in Hz

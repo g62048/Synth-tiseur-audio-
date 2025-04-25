@@ -74,13 +74,15 @@ float Envelope::getValue(double timeInSeconds) {
     return value;
 }
 
-void Envelope::process(float* buffer, int numFrames, int stride, double currentTime) {
-    for (int i = 0; i < numFrames; i++) {
+void Envelope::process(AudioBuffer& buffer, double currentTime) {
+    for (int i = 0; i < buffer.size; i++) {
         double sampleTime = currentTime + i / (double)sampleRate;
         float envelopeValue = getValue(sampleTime);
 
-        // Applying the envelope to both channels (left and right)
-        buffer[i * stride] *= envelopeValue;
-        buffer[i * stride + 1] *= envelopeValue;
+        int leftIndex = i * buffer.stride;
+        int rightIndex = leftIndex + 1;
+
+        buffer.data[leftIndex] *= envelopeValue;
+        buffer.data[rightIndex] *= envelopeValue;
     }
 }

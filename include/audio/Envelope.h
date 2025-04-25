@@ -4,6 +4,7 @@
 
 #ifndef ENVELOPE_H
 #define ENVELOPE_H
+#include "AudioBuffer.h"
 
 class Envelope {
 public:
@@ -27,7 +28,7 @@ public:
     float getValue(double timeInSeconds);
 
     // Applies the envelope to the audio buffer
-    void process(float* buffer, int numFrames, int stride, double currentTime);
+    void process(AudioBuffer& buffer, double currentTime);
 
 private:
     float attackTime = 0.1f; // seconds

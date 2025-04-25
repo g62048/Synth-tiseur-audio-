@@ -58,11 +58,10 @@ float Oscillator::generateSaw() {
     return (float)(0.5f * (phase / M_PI - 1.0));
 }
 
-void Oscillator::fillBuffer(float* buffer, int numFrames, int stride) {
-    for (int i = 0; i < numFrames; i++) {
+void Oscillator::fillBuffer(AudioBuffer& buffer) {
+    for (int i = 0; i < buffer.size; i++) {
         float sample = generate();
-        // Writing to left and right channels (interlaced format)
-        buffer[i * stride] += sample;
-        buffer[i * stride + 1] += sample;
+        buffer.data[i * buffer.stride] += sample;      // Canal gauche
+        buffer.data[i * buffer.stride + 1] += sample;  // Canal droit
     }
 }

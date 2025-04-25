@@ -3,6 +3,7 @@
 //
 #ifndef OSCILLATOR_H
 #define OSCILLATOR_H
+#include "audio/AudioBuffer.h"
 
 class Oscillator {
 public:
@@ -21,7 +22,7 @@ public:
     void setFrequency(float freq);
     void setWaveform(WaveformType type);
 
-    void fillBuffer(float* buffer, int numFrames, int stride);
+    void fillBuffer(AudioBuffer& buffer);
 
 private:
     float frequency = 440.0f;

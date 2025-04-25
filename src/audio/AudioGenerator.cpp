@@ -165,38 +165,31 @@ int AudioGenerator::audioCallback(const void *inputBuffer, void *outputBuffer,
 }
 
 void AudioGenerator::processAudio(float* outputBuffer, unsigned long framesPerBuffer) {
-    // Copy parameters (thread-safe)
     SynthParameters localParams;
     {
         std::lock_guard<std::mutex> lock(paramsMutex);
         localParams = params;
     }
 
-    // Clear the output buffer
+    // Effacer le contenu de l'output
     std::fill(outputBuffer, outputBuffer + framesPerBuffer * 2, 0.0f);
 
-    // Temporary stereo buffer
-    float tempBuffer[FRAMES_PER_BUFFER * 2] = {0};
-
-    // Oscillators (if enabled)
+    // Créer et remplir un AudioBuffer
+    AudioBuffer buffer(outputBuffer, static_cast<int>(framesPerBuffer), 2);
+    // Oscillateurs
     if (localParams.osc1Enabled) {
         oscillator1->setWaveform(static_cast<Oscillator::WaveformType>(localParams.osc1Waveform));
-        oscillator1->fillBuffer(tempBuffer, framesPerBuffer, 2);
+        oscillator1->fillBuffer(buffer);
     }
 
     if (localParams.osc2Enabled) {
-        oscillator2->fillBuffer(tempBuffer, framesPerBuffer, 2);
+        oscillator2->fillBuffer(buffer);
     }
 
-    // Apply envelope
-    envelope->process(tempBuffer, framesPerBuffer, 2, currentTimeInSeconds);
-
-    // Apply filter
-    filter->process(tempBuffer, framesPerBuffer, 2);
-
-    // Apply delay effect
-    delay->process(tempBuffer, framesPerBuffer, 2);
-
-    // Copy result to output buffer
-    std::copy(tempBuffer, tempBuffer + framesPerBuffer * 2, outputBuffer);
+    // Effets
+    envelope->process(buffer, currentTimeInSeconds);
+    filter->process(buffer);
+    delay->process(buffer);
 }
+
+

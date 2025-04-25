@@ -40,24 +40,18 @@ void Delay::resizeBuffer() {
     writeIndex = bufferSize / 2; // Start in the middle for maximum delay
 }
 
-void Delay::process(float* buffer, int numFrames, int stride) {
-    for (int i = 0; i < numFrames; i++) {
-        // For each sample (left and right)
+void Delay::process(AudioBuffer& buffer) {
+    for (int i = 0; i < buffer.size; i++) {
         for (int channel = 0; channel < 2; channel++) {
-            int index = i * stride + channel;
+            int index = i * buffer.stride + channel;
 
-            // Read the delayed value
             float delayedSample = delayBuffer[readIndex + channel];
+            float originalSample = buffer.data[index];
 
-            // Mix the original signal with the delayed signal
-            float originalSample = buffer[index];
-            buffer[index] = originalSample + mix * delayedSample;
-
-            // Write the new sample to the delay buffer
-            delayBuffer[writeIndex + channel] = buffer[index];
+            buffer.data[index] = originalSample + mix * delayedSample;
+            delayBuffer[writeIndex + channel] = buffer.data[index];
         }
 
-        // Advance the indices taking into account the size of the buffer
         readIndex = (readIndex + 2) % bufferSize;
         writeIndex = (writeIndex + 2) % bufferSize;
     }

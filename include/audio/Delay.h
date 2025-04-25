@@ -7,6 +7,8 @@
 
 #include <vector>
 
+#include "AudioBuffer.h"
+
 class Delay {
 public:
     Delay(int sampleRate = 44100);
@@ -15,7 +17,7 @@ public:
     void setMix(float mix);
 
     // Applies the delay effect to the audio buffer
-    void process(float* buffer, int numFrames, int stride);
+    void process(AudioBuffer& buffer);
 
 private:
     int sampleRate;

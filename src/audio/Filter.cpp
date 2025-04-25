@@ -54,10 +54,12 @@ float Filter::processOneSample(float input, FilterState& state) {
     return output;
 }
 
-void Filter::process(float* buffer, int numFrames, int stride) {
-    for (int i = 0; i < numFrames; i++) {
-        // Treat left and right channels separately
-        buffer[i * stride] = processOneSample(buffer[i * stride], leftState);
-        buffer[i * stride + 1] = processOneSample(buffer[i * stride + 1], rightState);
+void Filter::process(AudioBuffer& buffer) {
+    for (int i = 0; i < buffer.size; i++) {
+        int leftIndex = i * buffer.stride;
+        int rightIndex = leftIndex + 1;
+
+        buffer.data[leftIndex] = processOneSample(buffer.data[leftIndex], leftState);
+        buffer.data[rightIndex] = processOneSample(buffer.data[rightIndex], rightState);
     }
 }
