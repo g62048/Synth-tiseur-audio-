@@ -4,6 +4,8 @@
 #include <portaudio.h>
 #include <mutex>
 #include <memory>
+
+#include "AudioBuffer.h"
 #include "SynthParameters.h"
 
 // Forward declarations

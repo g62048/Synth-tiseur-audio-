@@ -163,33 +163,43 @@ int AudioGenerator::audioCallback(const void *inputBuffer, void *outputBuffer,
 
     return paContinue;
 }
-
 void AudioGenerator::processAudio(float* outputBuffer, unsigned long framesPerBuffer) {
+    // Copy parameters (thread-safe)
     SynthParameters localParams;
     {
         std::lock_guard<std::mutex> lock(paramsMutex);
         localParams = params;
     }
 
-    // Effacer le contenu de l'output
+    // Clear the output buffer
     std::fill(outputBuffer, outputBuffer + framesPerBuffer * 2, 0.0f);
 
-    // Créer et remplir un AudioBuffer
-    AudioBuffer buffer(outputBuffer, static_cast<int>(framesPerBuffer), 2);
-    // Oscillateurs
+    // Create an AudioBuffer from the output buffer
+    AudioBuffer buffer(outputBuffer, framesPerBuffer);
+    // Generate oscillator signals only if they are enabled
     if (localParams.osc1Enabled) {
+        // Configure the oscillator according to the parameters
         oscillator1->setWaveform(static_cast<Oscillator::WaveformType>(localParams.osc1Waveform));
+
+        // Fill the buffer
         oscillator1->fillBuffer(buffer);
     }
 
     if (localParams.osc2Enabled) {
+        // Oscillator 2 - always sawtooth
         oscillator2->fillBuffer(buffer);
     }
 
-    // Effets
+    // Apply the envelope
     envelope->process(buffer, currentTimeInSeconds);
+
+    // Apply the filter
     filter->process(buffer);
+
+    // Apply the delay effect
     delay->process(buffer);
 }
+
+
 
 

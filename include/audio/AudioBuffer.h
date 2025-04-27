@@ -6,11 +6,11 @@
 #define AUDIO_BUFFER_H
 
 struct AudioBuffer {
-    float* data;     // Pointeur vers les données audio
-    int size;        // Nombre d'échantillons (frames)
-    int stride;      // Pas entre deux échantillons du même canal (2 pour stéréo entrelacé)
+    float* data;     // Pointer to audio data
+    int size;        // Number of samples (frames)
+    int stride;
 
-    // Constructeur
+    // Constructor
     AudioBuffer(float* data, int size, int stride = 2) : data(data), size(size), stride(stride) {}
 };
 

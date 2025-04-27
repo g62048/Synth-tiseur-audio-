@@ -61,7 +61,7 @@ float Oscillator::generateSaw() {
 void Oscillator::fillBuffer(AudioBuffer& buffer) {
     for (int i = 0; i < buffer.size; i++) {
         float sample = generate();
-        buffer.data[i * buffer.stride] += sample;      // Canal gauche
-        buffer.data[i * buffer.stride + 1] += sample;  // Canal droit
+        buffer.data[i * buffer.stride] += sample;      // left Canal
+        buffer.data[i * buffer.stride + 1] += sample;  // right Canal
     }
 }
