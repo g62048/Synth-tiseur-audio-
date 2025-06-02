@@ -19,7 +19,7 @@ void Delay::setDelayTime(float delayTimeInSeconds) {
 }
 
 void Delay::setMix(float mixValue) {
-    // Limit between 1 and 2
+    // Limit between 0 and 1
     mix = std::max(0.0f, std::min(1.0f, mixValue));
 }
 

@@ -15,7 +15,7 @@
 constexpr float FRAMERATE = 60.0f;
 constexpr std::chrono::duration<double, std::milli> TARGET_FRAMETIME(1000.0 / FRAMERATE);
 
-MainWindow::MainWindow() : audioGenerator(nullptr) {
+MainWindow::MainWindow() {
     // Initialisation by default
 }
 
@@ -136,7 +136,7 @@ void MainWindow::draw() {
     int numKeys = 0;
     const bool* keyboardState = SDL_GetKeyboardState(&numKeys);
 
-    // Keyboard input handling (simplified version)
+    // Keyboard input handling
     if (keyboardState) {
         const SDL_Scancode keyScancodes[] = {
             SDL_SCANCODE_A, SDL_SCANCODE_W, SDL_SCANCODE_S,
@@ -278,7 +278,7 @@ void MainWindow::draw() {
         }
 
         // Check if the key is being held down
-        bool held = ImGui::Button(noteLabel, ImVec2(30, 60));
+        ImGui::Button(noteLabel, ImVec2(30, 60));
         bool hovered = ImGui::IsItemHovered();
         bool active = ImGui::IsItemActive();
 

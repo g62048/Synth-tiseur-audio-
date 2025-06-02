@@ -39,7 +39,7 @@ void AudioGenerator::init() {
 
     PaError errorStream = Pa_OpenDefaultStream(&stream,
                                                0, // No input (microphone)
-                                               2, // 2 output channels (stereo)
+                                               2, // 2 output channels (stereo left and right)
                                                paFloat32,
                                                SAMPLE_RATE,
                                                FRAMES_PER_BUFFER,
@@ -165,11 +165,7 @@ int AudioGenerator::audioCallback(const void *inputBuffer, void *outputBuffer,
 }
 void AudioGenerator::processAudio(float* outputBuffer, unsigned long framesPerBuffer) {
     // Copy parameters (thread-safe)
-    SynthParameters localParams;
-    {
-        std::lock_guard<std::mutex> lock(paramsMutex);
-        localParams = params;
-    }
+    SynthParameters localParams = getParams();
 
     // Clear the output buffer
     std::fill(outputBuffer, outputBuffer + framesPerBuffer * 2, 0.0f);
